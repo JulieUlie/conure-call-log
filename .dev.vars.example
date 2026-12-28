@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local use. Never put the real password here.
+SUBMIT_PASSWORD=local-test-only

@@ -1,0 +1,22 @@
+{
+  "name": "conure-call-log",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8145",
+    "birds": "node scripts/render-birds.mjs",
+    "db:create": "wrangler d1 create conure-call-log --location weur",
+    "db:local": "wrangler d1 execute conure-call-log --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute conure-call-log --remote --file=schema.sql",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@fontsource/baloo-2": "^5.0.0",
+    "@fontsource/nunito": "^5.0.0",
+    "@playwright/test": "1.65.1",
+    "wrangler": "^4.164.0"
+  }
+}

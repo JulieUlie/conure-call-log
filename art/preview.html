@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Birds</title><body style="margin:0;background:#dde7de;width:1350px;height:560px;position:relative;overflow:hidden"><script src="art.js"></script><script>
+const add=(c,s)=>{c.style='position:absolute;'+s;document.body.append(c)},K=['gcc','tiel','budgie'],at=i=>`left:${i*450}px;top:10px;width:450px`;
+// the tail hangs behind the perch, the toes hold its front
+K.forEach((s,i)=>add(ART.flat(s,2.4,['tail']),at(i)));
+add(ART.bark(),'left:-20px;top:406px;height:50px');
+K.forEach((s,i)=>add(ART.flat(s,2.4,ART.ORDER.slice(1)),at(i)))</script>

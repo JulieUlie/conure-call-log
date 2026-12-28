@@ -1,0 +1,9 @@
+{
+  // Same app as ../wrangler.jsonc, with a wide request limit so parallel tests do not trip it.
+  "name": "conure-call-log-test",
+  "main": "../src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "../public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "conure-call-log", "database_id": "local-test" }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "4102", "simple": { "limit": 100000, "period": 60 } }]
+}

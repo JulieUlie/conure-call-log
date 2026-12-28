@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Conure call log</title>
+<meta name="description" content="Record your parrot or tap what you heard. Pip, a talking bird, works out the likely sound and suggests what to try. Free, no account, and no audio is stored.">
+<link rel="canonical" href="https://conure-call-log.julietous.workers.dev/">
+<meta name="theme-color" content="#dde7de" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1c2a25" media="(prefers-color-scheme:dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Conure call log"><meta property="og:url" content="https://conure-call-log.julietous.workers.dev/">
+<meta property="og:title" content="Conure call log: what is your parrot yelling about?">
+<meta property="og:description" content="Record your parrot or tap what you heard. Pip, a talking bird, works out the likely sound and suggests what to try. Free, no account, and no audio is stored.">
+<meta property="og:image" content="https://conure-call-log.julietous.workers.dev/og-20261228b.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pip, a green cheek conure on a perch, with the words: Where are you?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="/fonts/nunito-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(/fonts/baloo.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(/fonts/nunito-400.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(/fonts/nunito-700.woff2) format("woff2")}
+/* calm sage by day, deep moss by night; plain values so older phones and tablets show them too */
+:root{color-scheme:light dark;--bg:#dde7de;--leaf:#cddacf;--ink:#22332b;--soft:#4c6156;--card:#fafcf8;--tint:#e6eee6;--edge:#b3c5b7;--line:#37654f;--on:#fff;--red:#98463c}
+@media(prefers-color-scheme:dark){:root{--bg:#1c2a25;--leaf:#24352f;--ink:#e9f0e8;--soft:#adc0b3;--card:#273a33;--tint:#31473e;--edge:#46604f;--line:#a6cfb5;--on:#14211b;--red:#efa99c}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{height:100vh;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;display:grid;grid-template:auto minmax(80px,1fr) auto auto auto/minmax(0,1fr);gap:8px;padding:max(12px,env(safe-area-inset-top)) max(12px,calc(50vw - 330px)) max(8px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+button,input{font:700 15.5px/1.15 Nunito,sans-serif;min-height:46px;border-radius:16px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);padding:6px 14px}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .15s,border-color .15s,transform .15s}
+button:active{transform:scale(.975)}button:disabled{opacity:.45;cursor:default}@media(hover:hover){button:not(.main):not(:disabled):hover{background:var(--tint);border-color:var(--line)}}
+button.main,#panel button[aria-pressed=true]{background:var(--line);border-color:var(--line);color:var(--on)}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}small{font-size:13px;color:var(--soft)}
+</style></head><body>
+<style>
+#bubble{position:relative;background:var(--card);border-radius:22px;padding:12px 18px 14px;z-index:3}#bubble::after{content:"";position:absolute;left:55%;bottom:-13px;margin-left:-13px;border:13px solid transparent;border-bottom:0;border-top-color:var(--card)}
+h1{font:700 19px/1.1 "Baloo 2",Nunito,sans-serif;margin:0 0 2px;color:var(--line)}#say{margin:0;font-size:17px}
+/* Pip: painted parts, moved only with transform and opacity, which every device does smoothly */
+#pip{all:unset;cursor:pointer;display:block;width:100%;min-height:0;height:100%;position:relative;border-radius:20px;-webkit-tap-highlight-color:transparent}#pip:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+#bird{position:absolute;top:0;bottom:0;left:50%;margin:auto 0;height:min(100%,116vw,720px);aspect-ratio:5/6;transform:translateX(-52%)}
+#bird div,#bird img{position:absolute;pointer-events:none;-webkit-user-select:none;user-select:none}#bird div{inset:0}
+.bark{position:absolute;left:-100vw!important;right:-100vw!important;top:72.4%!important;bottom:auto!important;height:9.2%;background:url(/birds/bark.webp) 50% 0/auto 100% repeat-x}
+#pip #leaves{position:absolute;inset:0 -100vw;width:calc(100% + 200vw);height:100%;fill:var(--leaf);stroke:none}
+#torso{transform-origin:52% 74%;animation:breathe 3.8s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.012,.988)}}
+#p-tail{animation:tail 3.8s ease-in-out infinite}@keyframes tail{50%{transform:rotate(1.6deg)}}
+#p-fluff{animation:stir 5.2s ease-in-out infinite}@keyframes stir{0%,100%{transform:rotate(-.7deg)}35%{transform:rotate(.8deg) scale(1.012)}65%{transform:rotate(-.2deg) scale(1.004)}}
+#p-prim{animation:settle 7.4s ease-in-out infinite}@keyframes settle{0%,72%,100%{transform:none}80%{transform:rotate(4deg)}88%{transform:rotate(-1deg)}}
+#pick .art img{pointer-events:none}
+#p-crest{transition:transform .4s;animation:crest 6s ease-in-out infinite}@keyframes crest{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#hd{transform-origin:54% 31%;transition:transform .4s;animation:look 9s ease-in-out infinite}@keyframes look{0%,44%,100%{transform:none}50%,62%{transform:rotate(-5deg)}70%,82%{transform:rotate(3deg)}}
+#p-lid{transform:scaleY(0);animation:blink 4.8s infinite}@keyframes blink{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.talk #p-jaw{animation:jaw .22s ease-in-out infinite alternate}@keyframes jaw{to{transform:rotate(13deg)}}
+.talk #hd{animation:nod .7s ease-in-out infinite alternate}@keyframes nod{to{transform:rotate(3.5deg)}}
+.listen #hd{animation:none;transform:rotate(-11deg)}.listen #p-crest,.heard #p-crest{animation:none;transform:rotate(12deg)}
+.heard #torso{animation:heard .16s linear infinite alternate}@keyframes heard{from{transform:scale(1.03) rotate(-1deg)}to{transform:scale(1.03) rotate(1deg)}}
+.happy #wing{animation:flap .22s ease-in-out 8 alternate}@keyframes flap{to{transform:rotate(26deg)}}#wing{transform-origin:44.5% 32.5%}
+.happy #p-prim{animation:fan .22s ease-in-out 8 alternate}@keyframes fan{to{transform:rotate(17deg)}}
+.sad #hd{animation:none;transform:translateY(2.5%) rotate(8deg)}.sad #p-crest{animation:none;transform:rotate(-14deg)}
+/* rousing: puff up every feather, shake, let one go */
+.rouse #torso{animation:rouse 1.5s ease-in-out}@keyframes rouse{0%,100%{transform:none}25%{transform:scale(1.045,1.02)}40%{transform:scale(1.05,1.02) rotate(-1.6deg)}48%{transform:scale(1.05,1.02) rotate(1.6deg)}56%{transform:scale(1.05,1.02) rotate(-1.6deg)}64%{transform:scale(1.05,1.02) rotate(1.6deg)}72%{transform:scale(1.04,1.015) rotate(-1deg)}}
+.rouse #p-fluff{animation:puff 1.5s ease-in-out}@keyframes puff{25%,70%{transform:scale(1.05)}}
+#plume{left:62%;top:46%;width:9%;opacity:0}.rouse~#plume,.happy~#plume,.rouse #plume,.happy #plume{animation:drift 4.6s ease-in-out}
+@keyframes drift{0%{opacity:0;transform:none}8%{opacity:1}30%{transform:translate(120%,60%) rotate(50deg)}55%{transform:translate(20%,230%) rotate(-25deg)}80%{opacity:1;transform:translate(150%,400%) rotate(40deg)}100%{opacity:0;transform:translate(90%,540%) rotate(5deg)}}
+/* first visit: three birds on one perch */
+#pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;justify-content:center;align-items:start;isolation:isolate;height:100%;position:relative}
+#pick button{all:unset;display:grid;justify-items:center;align-content:start;cursor:pointer;text-align:center;border-radius:20px;transition:transform .2s}#pick button:focus-visible{outline:3px solid var(--red);outline-offset:-2px}
+#pick .art{display:block;position:relative;width:min(130%,calc((100vh - 200px)*.83));aspect-ratio:5/6}#pick img{position:absolute;inset:0;width:100%;height:100%}#pick .art img+img{z-index:2;transition:transform .25s;transform-origin:52% 74%}#pick .bark{z-index:1;pointer-events:none}main{display:contents}
+#pick b{display:inline-block;position:relative;z-index:2;font-size:16px;line-height:1.15;background:var(--card);border:1.5px solid var(--edge);border-radius:16px;padding:11px 14px}#pick button[aria-pressed=true] b{background:var(--line);border-color:var(--line);color:var(--on)}
+@media(hover:hover){#pick button:hover .art img+img{transform:scale(1.04)}}
+body.pick{grid-template:auto minmax(0,1fr)/minmax(0,1fr)!important}.pick #pip,.pick #panel,.pick #st,.pick nav{display:none}.pick #stage{grid-area:2/1!important}.pick #bubble{grid-area:1/1!important}.pick #bubble::after{display:none}
+#stage{position:relative;min-height:0}
+@media(max-width:480px){#pick{margin:0 -6px}#pick b{font-size:14px;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<main>
+<div id="bubble"><h1>Pip</h1><p id="say" role="status">Hello! Let’s work out what your birds are saying.</p></div>
+<div id="stage"><button id="pip" aria-label="Pip the bird. Tap for a chat."><svg id="leaves" viewBox="0 0 2000 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M640 356c-86-20-138-88-144-164 80 8 140 72 144 164zM1360 356c86-20 138-88 144-164-80 8-140 72-144 164zM560 360c-70 26-140 10-184-28 60-32 134-26 184 28zM1440 360c70 26 140 10 184-28-60-32-134-26-184 28z"/></svg><span id="bird"></span></button><div id="pick" hidden></div></div>
+<style>
+#panel{overflow:hidden}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid>:only-child,.wide{grid-column:1/-1}.stackv{display:grid;gap:8px}
+#mic{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:25px;font-size:16.5px}
+#hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:clamp(48px,12vh,100px);align-items:end}#hours i{background:var(--line);border-radius:3px 3px 0 0;min-height:2px}.ax{display:flex;justify-content:space-between;font-size:13px}
+.bar{font-size:15px}.bar i{display:block;height:9px;border-radius:5px;background:var(--line)}
+#list button{width:100%;text-align:left;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ears{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}meter{width:100%;height:16px}input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--line);min-height:32px}
+#gate{display:grid;grid-template-columns:1fr auto;gap:6px 8px}#gate label,#gate small{grid-column:1/-1;font-size:15px}#gate small:empty{display:none}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border-radius:20px;padding:4px}nav button{display:grid;justify-items:center;gap:2px;padding:5px 2px;border:0;background:none;font-size:13.5px;color:var(--soft)}nav button[aria-current=true]{background:var(--tint);color:var(--line)}#st{text-align:center;display:block;min-height:18px}
+@media(min-width:600px){#ans.six{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:680px) and (max-width:599px){body{gap:6px}#say{font-size:15.5px;line-height:1.32}#bubble{padding:9px 15px 11px}button,input{min-height:44px}#mic{min-height:46px}.grid,.stackv{gap:6px}}
+@media(max-height:560px) and (min-width:560px){body{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));gap:6px 12px;grid-template:auto minmax(0,1fr) auto/minmax(0,2fr) minmax(0,3fr)}#stage{grid-area:1/1/3/2;overflow:hidden}.pick #stage{overflow:visible}#bird{height:min(100%,46vw)}nav{grid-area:3/1/4/3}nav button{grid-auto-flow:column;align-items:center;justify-content:center;gap:7px}#bubble{grid-area:1/2;padding:8px 14px}#panel{grid-area:2/2}#bubble::after,#st{display:none}#say{font-size:14.5px;line-height:1.3}h1{font-size:16px}.grid,.stackv{gap:6px}button,input{min-height:42px}#mic{min-height:42px}#ans{grid-template-columns:repeat(3,1fr)}#ans button,#list button{font-size:14px;padding:4px 8px}#v-more>.grid,#gate{grid-column:1/-1}#gate label{font-size:13.5px;line-height:1.25}#hours{height:36px}.bar{font-size:13px;line-height:1.2}.bar i{height:5px}#why{gap:2px}
+ #pick{grid-template-columns:repeat(3,min(30vw,210px))}}
+@media(min-height:561px){#pick{grid-template-columns:repeat(3,min(100%/3,340px))}}
+</style>
+<div id="panel">
+<div id="v-talk" class="stackv"><div id="ans" class="grid"></div><button id="mic" class="main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micT">Listen with me</span></button><div id="ears" hidden><small>Loudness</small><meter id="lvl" min="0" max="100" value="0" aria-label="Current loudness"></meter><small><label for="sens">Ignore below</label></small><input type="range" id="sens" min="5" max="90" value="45"></div></div>
+<div id="v-stats" class="stackv" hidden><div><div id="hours" role="img" aria-label="Loud sounds per hour of the day"></div><div class="ax"><span>00:00</span><span>12:00</span><span>24:00</span></div></div><div id="why"></div></div>
+<div id="v-log" hidden><div id="list"></div><div class="grid"><button id="newer">Newer</button><button id="older">Older</button></div></div>
+<div id="v-more" class="stackv" hidden><form id="gate" hidden><label for="pw">Anyone can identify sounds. To teach me with yours, enter the admin password.</label><input id="pw" type="password" autocomplete="current-password" required><button>Unlock</button><small id="gateS" role="status"></small></form><div class="grid"><button id="change">Change bird</button><button id="voice" aria-pressed="false">Voice: off</button><button id="mem">What do you keep?</button><button id="wipe">Delete all my data</button></div></div>
+</div>
+<small id="st">Loading your log…</small>
+</main>
+<nav aria-label="Pages"><button data-v="talk" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 7 0 0 1-11.500 6.300L4 20l1.300-3.900A7 7 0 0 1 4 12a8 7 0 0 1 16 0z"/></svg>Talk</button><button data-v="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M10 20V9M15 20V4M20 20v-9"/></svg>Patterns</button><button data-v="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Log</button><button data-v="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Settings</button></nav>
+
+<script src="/birds/parts.js"></script>
+<script src="/store.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+// every bird has its own six sounds; the kind decides how Pip answers. Keep in step with SOUNDS in src/worker.js
+const SOUNDS={
+ gcc:{scream:['Scream','loud'],contact:['Contact call','call'],alarm:['Alarm call','fear'],growl:['Growl','space'],chatter:['Happy chatter','happy'],grind:['Beak grinding','sleepy']},
+ tiel:{scream:['Scream','loud'],flock:['Flock call','call'],fright:['Night fright','fear'],hiss:['Hiss','space'],whistle:['Whistling','happy'],grind:['Beak grinding','sleepy']},
+ budgie:{squawk:['Squawking','loud'],chirp:['Contact chirp','call'],alarm:['Alarm call','fear'],scold:['Scolding','space'],warble:['Warbling','happy'],grind:['Beak grinding','sleepy']}};
+const S={},KIND={};for(const b in SOUNDS)for(const k in SOUNDS[b])[S[k],KIND[k]]=SOUNDS[b][k];
+const good=s=>KIND[s]==='happy'||KIND[s]==='sleepy';
+const named=s=>(/^(chatter|grind|whistle|warble|scold|squawk)$/.test(s)?'':s==='alarm'?'an ':'a ')+S[s].toLowerCase();
+const C={left:'Someone left the room',apart:'Birds lost sight of each other',food:'Food or treats',scare:'Something startled them',dusk:'Dawn or dusk',nothing:'Nothing obvious'};
+const tips={
+ left:'Likely asking where you are. Next time, whistle or say a set phrase as you leave, before they start.',
+ apart:'Likely calling each other. Let them see each other again, or move the cages within view.',
+ food:'Likely asking for food. Wait for a short quiet moment, then give it. Handing it over mid-scream teaches screaming.',
+ scare:'Look for the cause: a window, a new object, a shadow, another pet. Remove it and talk calmly.',
+ dusk:'A loud spell at dawn or dusk is normal. Offer foraging toys beforehand, and keep to a steady bedtime.',
+ nothing:'Wait for the first quiet moment and reward that. Check water, food, toys and sleep. If this is new or a bird seems unwell, call an avian vet.'};
+const tip=(s,c)=>({
+ happy:'A content bird. Answer softly or give a treat now: this is the sound to reward.',
+ sleepy:'Relaxed and getting sleepy. Nothing to fix: keep it quiet and dim, and let your bird doze off.',
+ space:'That means "give me space". Step back, keep your hands away, and try again once the feathers and posture relax.'+(c==='scare'?' '+tips.scare:''),
+ fear:s==='fright'?'Turn on a soft light, talk calmly and wait until your bird settles. Then check for injuries. A dim night light can help prevent the next one.':c==='scare'?tips.scare:'Sounds like fear. '+tips.scare,
+ call:'Answer it with the same soft whistle every time. '+(c==='left'||c==='apart'?tips[c]:'An answered soft call is less likely to grow into a scream.'),
+ loud:tips[c]})[KIND[s]];
+const B={gcc:'Green cheek conure',tiel:'Cockatiel',budgie:'Budgie'};
+let bird='gcc',others=[],people=0;
+const mine=()=>ev.filter(e=>(e.b||'gcc')===bird);
+const all=()=>[...mine().map(e=>({...e,own:true})),...others.filter(e=>e.b===bird)];
+const has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
+// other people's entries are untrusted: keep only well-formed ones
+const clean=x=>x&&has(B,x.b)&&has(SOUNDS[x.b],x.s)?{b:x.b,s:x.s,c:has(C,x.c)?x.c:'',did:has(D,x.did)?x.did:'',ok:typeof x.ok==='boolean'?x.ok:null,f:Array.isArray(x.f)&&x.f.length===24&&x.f.every(Number.isFinite)?x.f:[]}:null;
+const D={whistle:'Whistled back',wait:'Waited, rewarded quiet',together:'Let them see each other',toy:'Gave a foraging toy',cause:'Removed the cause'};
+// learned sounds: nearest labelled fingerprints. Tested only against other days, so the score is honest
+const NEED=8,day=t=>new Date(t).toDateString();
+const known=()=>{const a=all().filter(e=>e.s&&e.f?.length),k=[...a.filter(e=>e.own).slice(0,300),...a.filter(e=>!e.own).slice(0,900)],n={};k.forEach(e=>n[e.s]=(n[e.s]||0)+1);return{k:k.filter(e=>n[e.s]>=NEED),n,ok:Object.values(n).filter(x=>x>=NEED).length>1}};
+const near=(f,k)=>{const v={};k.map(e=>[e.f.reduce((s,x,i)=>s+(x-f[i])**2,0),e.s]).sort((a,b)=>a[0]-b[0]).slice(0,5).forEach(x=>v[x[1]]=(v[x[1]]||0)+1);const b=Object.entries(v).sort((a,b)=>b[1]-a[1])[0];return b&&b[1]>=3?b:null};
+const guess=e=>{const m=known();return m.ok&&e.f?.length?near(e.f,m.k):null};
+// learned advice: what stopped it for these birds. Answering a scream is left out, since that rewards screaming
+const best=(s,c)=>{const o={};all().forEach(e=>{if(e.s===s&&(!c||e.c===c)&&D[e.did]&&typeof e.ok==='boolean'&&!(KIND[s]==='loud'&&/whistle|toy/.test(e.did))){const x=o[e.did]??=[0,0];x[1]++;if(e.ok)x[0]++}});
+ const b=Object.entries(o).filter(x=>x[1][1]>=3&&x[1][0]*2>x[1][1]).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1])[0];return b?` In the shared log for ${B[bird].toLowerCase()}s, "${D[b[0]]}" was followed by quiet ${b[1][0]} of ${b[1][1]} times.`:''};
+let picking=false;let ev=[],db=null,own=null,uid=null,sel={step:'home',s:'',c:'',id:''};
+const KEY='conure-log',ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const fail=()=>$('st').textContent='That change could not be saved. Check your connection and try again.';
+// entries the account could not take wait in this browser and are sent on the next visit
+const kept=()=>{try{return JSON.parse(ls(KEY)||'[]')}catch{return[]}};
+const keep=e=>{ls(KEY,JSON.stringify([...kept().filter(x=>x.id!==e.id),e]));$('st').textContent=kept().some(x=>x.id===e.id)?'Could not reach the server. Kept in this browser and sent next time you open the page.':'That change could not be saved. Check your connection and try again.'};
+const unkeep=id=>{if(kept().some(x=>x.id===id))ls(KEY,JSON.stringify(kept().filter(x=>x.id!==id)))};
+const twice=(b,ask,fn)=>{const t=b.textContent;let on=0;b.onclick=()=>{if(on){on=0;b.textContent=t;fn()}else{on=1;b.textContent=ask;setTimeout(()=>{on=0;b.textContent=t},5000)}};return b};
+const order=()=>ev.sort((a,b)=>b.t-a.t);
+let open=false;const LOCAL='Kept in this browser only, not used for shared training.';
+async function put(e){if(!open){const i=ev.findIndex(x=>x.id===e.id);i<0?ev.push(e):ev[i]=e;order();draw();keep(e);if(kept().some(x=>x.id===e.id))$('st').textContent=LOCAL;return}const i=ev.findIndex(x=>x.id===e.id);i<0?ev.push(e):ev[i]=e;order();draw();
+ try{if(own){await own.doc(e.id).set(e);unkeep(e.id)}else keep2()}catch{keep(e)}}
+const keep2=()=>ls(KEY,JSON.stringify(ev));
+async function del(id){ev=ev.filter(e=>e.id!==id);draw();try{if(own){unkeep(id);await own.doc(id).delete()}else keep2()}catch{fail()}}
+async function wipe(){try{if(own)await window.store.deleteAll();
+ ls(KEY,'[]');ev=[];sel={...blank};draw();say('All gone. We can start fresh.');$('st').textContent='Everything was deleted.'}catch{$('st').textContent='Not everything could be deleted. Check your connection and try again.'}}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function el(t,txt,fn){const e=document.createElement(t);e.textContent=txt;if(fn)e.onclick=fn;return e}
+// Pip: one speech bubble, one set of answers, no scrolling
+// the painted parts of Pip, each turning around its own joint (units of the 400x480 painting)
+const PIV={tail:[160,326],feet:[200,352],body:[200,352],fluff:[244,182],prim:[176,236],wing:[178,156],crest:[238,66],jaw:[268,114],head:[216,149],lid:[254,85]};
+const part=n=>{const b=window.PARTS[bird][n];if(!b)return'';const[x,y,w,h]=b,[px,py]=PIV[n];return`<img id="p-${n}" src="/birds/${bird}-${n}.webp" alt="" draggable="false" style="left:${x/4}%;top:${y/4.8}%;width:${w/4}%;height:${h/4.8}%;transform-origin:${(px-x)/w*100}% ${(py-y)/h*100}%">`};
+const look=()=>{$('bird').innerHTML=`${part('tail')}<div class="bark"></div>${part('feet')}<div id="torso">${part('body')}${part('fluff')}<div id="wing">${part('prim')}${part('wing')}</div><div id="hd">${part('crest')}${part('jaw')}${part('head')}${part('lid')}</div></div><img id="plume" src="/birds/${bird}-feather.webp" alt="" draggable="false">`;$('bird').dataset.bird=bird};
+// now and then Pip puffs up and shakes, and a small feather floats down
+let rouseT;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const rouse=()=>{const c=$('pip').classList;c.remove('rouse');void $('pip').offsetWidth;c.add('rouse');clearTimeout(rouseT);rouseT=setTimeout(()=>c.remove('rouse'),4700)};
+setInterval(()=>{if(!document.hidden&&!calm.matches&&!stream&&!picking&&!/talk|happy|sad/.test($('pip').className)&&Math.random()<.5)rouse()},14000);
+// first visit, or "Change bird": three birds on one perch
+function pick(first){picking=true;endCur();document.body.classList.add('pick');$('pick').hidden=false;
+ $('pick').replaceChildren(...Object.keys(B).map((k,i)=>{const b=el('button','',()=>chosen(k)),a=el('span','');a.className='art';for(const f of['-back','']){const m=new Image();m.src=`/birds/${k}${f}.webp`;m.alt='';m.draggable=false;a.append(m)}if(!i){const p=el('span','');p.className='bark';a.append(p)}b.append(a,el('b',B[k]));b.setAttribute('aria-pressed',k===bird);return b}));
+ say(first?'Hi, I’m Pip! Which bird lives with you? I’ll dress up to match.':'Which bird shall I be?');if(!first)$('pick').querySelector('[aria-pressed=true]').focus()}
+function chosen(k){picking=false;bird=k;ls('bird-type',k);window.store.setBird(k);document.body.classList.remove('pick');$('pick').hidden=true;$('pick').replaceChildren();look();draw();go('home',{},`I’m your ${B[k].toLowerCase()} now! What did you hear? Pick a sound, or let me listen.`);mood('happy');$('pip').focus({preventScroll:true})}
+const synth=window.speechSynthesis;let voice=ls('pip-voice')==='1',talkT,moodT,view='talk',page=0,note='',sumT='',learnT='';
+function say(t){if($('say').textContent===t)return;$('say').textContent=t;$('pip').classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>$('pip').classList.remove('talk'),Math.min(4500,500+t.length*28));
+ try{synth?.cancel();if(voice&&!stream&&synth){const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.pitch=1.7;u.rate=1.08;synth.speak(u)}}catch{}}
+const mood=m=>{$('pip').classList.remove('happy','sad');void $('pip').offsetWidth;$('pip').classList.add(m);clearTimeout(moodT);moodT=setTimeout(()=>$('pip').classList.remove(m),2200)};
+const blank={step:'home',s:'',c:'',id:''};
+function go(step,x,n){sel={...(step==='home'?blank:sel),...x,step};note=n||'';show('talk')}
+const it=()=>ev.find(e=>e.id===sel.id);
+const hm=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const outcome=e=>e.ok===true?'They went quiet.':e.ok===false?'They kept going.':'';
+function save(c){const old=it()||{id:nid(),t:Date.now(),b:bird,src:'tap'},e={...old,s:sel.s,c};put(e);
+ const t=tip(e.s,c)+best(e.s,c);if(good(e.s)){go('home',{},t);KIND[e.s]==='happy'?mood('happy'):rouse()}else go('did',{id:e.id,c},t+' What did you try?')}
+function form(){
+ if(view!=='talk'||picking)return;const e=it(),A=[],add=(t,f,p,w)=>{const b=el('button',t,f);if(p)b.setAttribute('aria-pressed',true);if(w)b.className='wide';A.push(b);return b};let q='';
+ if(sel.step!=='home'&&sel.id&&!e)return go('home',{});
+ if(sel.step==='home'){const g=e&&!e.s?guess(e):null;q=e?`I heard something on ${hm(e.t)}. ${g?`I think it was ${named(g[0])}. Is that right?`:'What was it?'}`:stream?'I’m listening. Keep this page open and the screen on.':'What did your birds say? Pick a sound, or let me listen.';
+  for(const k in SOUNDS[bird])add(S[k],()=>{if(KIND[k]==='sleepy'){sel={...sel,s:k};save('')}else go('ctx',{s:k,id:sel.id})},g&&g[0]===k);if(e)add('That wasn’t a bird',()=>{const id=e.id;go('home',{},'Got it, I’ll forget that one.');del(id)},0,1)}
+ if(sel.step==='ctx'){q=`${S[sel.s]}! What happened just before?`;for(const k in C)add(C[k],()=>save(k));add('Back',()=>go('home',{id:sel.id}),0,1)}
+ if(sel.step==='did'){q='What did you try?';for(const k in D)add(D[k],()=>{put({...it(),did:k});go('ok',{})},e?.did===k);add('Nothing yet',()=>go('home',{},'No problem. Find it in the Log later and tell me what worked.'))}
+ if(sel.step==='ok'){q='Did they go quiet within 5 minutes?';
+  add('Yes, quiet',()=>{put({...it(),ok:true});go('home',{},'Lovely! I’ll remember that worked.');mood('happy')},e?.ok===true);
+  add('No, kept going',()=>{put({...it(),ok:false});go('home',{},'Hmm. Good to know. We’ll try something else next time.');mood('sad')},e?.ok===false);
+  add('I’ll tell you later',()=>go('home',{},'Okay! You’ll find it in the Log.'),0,1)}
+ if(sel.step==='item'){q=`${S[e.s]}, ${hm(e.t)}. ${C[e.c]?C[e.c]+'. ':''}${D[e.did]?'You tried: '+D[e.did].toLowerCase()+'. ':''}${outcome(e)}`.trim();
+  if(!good(e.s))add('What I tried',()=>go('did',{}));add('Change the sound',()=>go('home',{id:e.id},'What was it really?'));
+  A.push(twice(el('button','Delete'),'Tap again to delete',()=>{const id=sel.id;go('home',{},'Gone.');del(id)}));add('Back to log',()=>show('log'))}
+ $('ans').classList.toggle('six',A.length>4);const f=$('ans').contains(document.activeElement);$('mic').hidden=sel.step!=='home';$('ears').hidden=!stream||sel.step!=='home';$('ans').replaceChildren(...A);if(f)A[0]?.focus();say(note||q)}
+function show(v){view=v;for(const k of['talk','stats','log','more'])$('v-'+k).hidden=k!==v;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',b.dataset.v===v);
+ if(v==='talk')form();else{note='';draw();if(v==='more')say(`I’m your ${B[bird].toLowerCase()} here. What would you like to change?`)}}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{page=0;b.dataset.v==='talk'?go('home',{}):show(b.dataset.v)};
+const chat=['We shout to check where our flock is. You are my flock!','A soft whistle back tells us you’re still there.','If shouting gets us attention, we learn to shout. Reward the quiet bits!','We are often loudest around dawn and dusk.','I like toys I have to work at. Hide my snacks!','Ten to twelve hours of dark, quiet sleep keeps us cheerful.'];let ci=0;
+$('pip').onclick=()=>{say(chat[ci++%chat.length]);mood('happy')};
+$('newer').onclick=()=>{page--;draw()};$('older').onclick=()=>{page++;draw()};
+const vb=()=>{$('voice').textContent='Voice: '+(voice?'on':'off');$('voice').setAttribute('aria-pressed',voice)};$('voice').hidden=!synth;vb();
+$('voice').onclick=()=>{voice=!voice;ls('pip-voice',voice?'1':'0');vb();say(voice?'Can you hear me now? I stay silent while I’m listening.':'Okay, I’ll only use my bubble.')};
+const MEM=['I keep the time, sound and situation of each entry until you delete it. Your log is private.','I never keep audio, only 24 numbers that describe the sound.','With the admin password, your labelled sounds also teach me for everyone. I share bird type, sound, situation, what you tried and the 24 numbers. No times or names.','No account needed. A cookie with a random code links this browser to your log. Clear your cookies and you lose access, so delete your data first if you want it gone.','Your entries live in a Cloudflare database. Your IP address is used briefly to limit abuse and isn’t saved with your log.'];let mi=0;$('mem').onclick=()=>say(MEM[mi++%MEM.length]);
+function draw(){const ev=mine();
+ const M=known();let T=0,R=0;if(M.ok)M.k.filter(e=>e.own).slice(0,100).forEach(e=>{const o=M.k.filter(x=>!x.own||day(x.t)!==day(e.t));if(o.length>=NEED){T++;if(near(e.f,o)?.[0]===e.s)R++}});
+ learnT=M.ok?(T?`I recognise ${Math.round(R/T*100)}% of ${T} of your sounds, tested without that day’s recordings.`:'I can recognise some sounds. Label more recordings so I can check how well.'):`I’m still learning. I need ${NEED} labelled recordings each of two sounds, and have ${Object.values(M.n).reduce((a,b)=>a+b,0)} so far.`;
+ const loud=ev.filter(e=>/loud|fear/.test(KIND[e.s])||!e.s),h=Array(24).fill(0);loud.forEach(e=>h[new Date(e.t).getHours()]++);
+ const m=Math.max(1,...h),top=h.indexOf(Math.max(...h));$('hours').replaceChildren(...h.map((n,i)=>{const b=el('i','');b.style.height=n/m*100+'%';b.title=i+':00, '+n;return b}));
+ sumT=loud.length?`I’ve noted ${loud.length} loud sound${loud.length>1?'s':''}. Loudest around ${top}:00.`:'Nothing loud yet. Give me about three days.';
+ const loudest=bird==='budgie'?'squawks':'screams',sc=ev.filter(e=>KIND[e.s]==='loud'),rows=Object.keys(C).map(k=>{const x=sc.filter(e=>e.c===k),a=x.filter(e=>typeof e.ok==='boolean');return{k,n:x.length,a:a.length,y:a.filter(e=>e.ok).length}}).filter(r=>r.n).sort((a,b)=>b.n-a.n).slice(0,3);
+ $('why').replaceChildren(el('strong',rows.length?`What came before ${loudest}`:`Tell me about a few ${loudest} and I’ll show what sets them off.`),...rows.map(r=>{const d=el('div','');d.className='bar';d.append(el('span',`${C[r.k]}: ${r.n}${r.a?`, calmed ${r.y} of ${r.a}`:''}`));const b=el('i','');b.style.width=r.n/rows[0].n*100+'%';d.append(b);return d}));
+ const per=innerHeight<560?2:innerHeight<700?3:4,last=Math.max(0,Math.ceil(ev.length/per)-1);page=Math.max(0,Math.min(page,last));
+ $('list').replaceChildren(...ev.slice(page*per,page*per+per).map(e=>{const g=e.s?null:guess(e);return el('button',`${S[e.s]||(g?S[g[0]]+'?':'Unknown sound')} · ${hm(e.t)}${outcome(e)?' · '+(e.ok?'calmed':'kept going'):''}`,()=>go(e.s?'item':'home',{...blank,id:e.id}))}));
+ $('newer').disabled=page===0;$('older').disabled=page===last;
+ if(view==='stats')say(sumT+' '+learnT+(people?` ${people} other ${people>1?'people teach':'person teaches'} me too.`:''));
+ if(view==='log')say(ev.length?`I remember ${ev.length} sound${ev.length>1?'s':''} from your ${B[bird].toLowerCase()}. Tap one to talk about it.`:'My notebook is empty. Tell me about a sound first!')}
+
+// microphone
+let stream,ac,timer,lock,cur=null;
+$('sens').value=ls('conure-sens')||45;$('sens').oninput=()=>ls('conure-sens',$('sens').value);
+function endCur(){if(cur){const d=Math.round((cur.last-cur.t)/1000);if(cur.last-cur.t>=400){
+ const a=cur.f.map(x=>x/cur.n),mu=a.reduce((x,y)=>x+y)/a.length,e={id:nid(),t:cur.t,b:bird,f:a.map(x=>Math.round(x-mu)),d:Math.max(1,d),pk:Math.round(cur.pk),src:'mic',s:'',c:''},g=guess(e);put(e);
+ // only speak up when nobody is mid-conversation
+ if(view==='talk'&&sel.step==='home')go('home',{id:e.id},g?`I heard that! It sounds like ${named(g[0])} (${g[1]} of 5 closest matches). ${tip(g[0],'nothing')} Is that right?`:'I heard that! I can’t tell what it was yet. What did it sound like to you?')}cur=null}}
+function stop(m){clearInterval(timer);endCur();stream?.getTracks().forEach(t=>t.stop());ac?.close();lock?.release?.().catch(()=>{});stream=ac=lock=null;$('lvl').value=0;$('micT').textContent='Listen with me';$('mic').setAttribute('aria-pressed',false);$('ears').hidden=true;$('pip').classList.remove('listen','heard');if(m||!sel.id)go('home',{},m||'Okay, I’ve stopped listening.')}
+$('mic').onclick=async()=>{if(stream)return stop();$('mic').disabled=true;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  ac=new AudioContext();await ac.resume();const an=ac.createAnalyser();an.fftSize=2048;ac.createMediaStreamSource(stream).connect(an);const buf=new Float32Array(2048),fq=new Float32Array(1024),hz=ac.sampleRate/2048;an.smoothingTimeConstant=0;
+  stream.getTracks()[0].onended=()=>stop('The microphone was switched off.');
+  try{lock=await navigator.wakeLock?.request('screen')}catch{}
+  $('micT').textContent='Stop listening';$('mic').setAttribute('aria-pressed',true);$('pip').classList.add('listen');synth?.cancel();go('home',{});
+  timer=setInterval(()=>{an.getFloatTimeDomainData(buf);let q=0;for(const x of buf)q+=x*x;
+   const v=Math.max(0,Math.min(100,(20*Math.log10(Math.sqrt(q/buf.length)+1e-6)+70)*100/70)),n=Date.now();$('lvl').value=v;$('pip').classList.toggle('heard',v>=+$('sens').value);
+   if(v>=+$('sens').value){cur??={t:n,pk:0,n:0,f:Array(24).fill(0)};an.getFloatFrequencyData(fq);cur.n++;for(let i=0;i<24;i++){const a=Math.floor(500*20**(i/24)/hz),b=Math.max(a+1,Math.floor(500*20**((i+1)/24)/hz));let s=0;for(let j=a;j<b;j++)s+=Math.max(-120,fq[j]);cur.f[i]+=s/(b-a)}cur.last=n;cur.pk=Math.max(cur.pk,v)}else if(cur&&n-cur.last>4000)endCur()},100)
+ }catch(e){stop(e.name==='NotFoundError'?'I can’t find a microphone.':'I can’t hear anything: the microphone is blocked. Allow it for this site in your browser settings, or pick a sound yourself.')}
+ $('mic').disabled=false};
+
+{const b=ls('bird-type');if(has(B,b))bird=b;else setTimeout(()=>pick(true))}window.store.setBird(bird);
+$('change').onclick=()=>pick();
+look();addEventListener('resize',draw);
+twice($('wipe'),'Tap again to delete everything',wipe);const setOpen=v=>{open=v;$('gate').hidden=v};
+$('gate').onsubmit=async ev=>{ev.preventDefault();$('gateS').textContent='Checking…';
+ try{await window.store.unlock($('pw').value);$('pw').value='';$('gateS').textContent='';setOpen(true);say('Thank you! Your labelled sounds now teach me.');mood('happy');for(const e of kept())put(e)}
+ catch(x){$('gateS').textContent=/403/.test(x.message)?'That password is not right.':/429/.test(x.message)?'Too many attempts. Try again in an hour.':'Could not check the password. Try again later.'}};
+setOpen(false);form();draw();
+(async()=>{
+ const slow=setTimeout(()=>$('st').textContent='Your saved log is slow to load. New entries still appear here.',10000);
+ let d=null,u=null;try{[d,u]=await Promise.all([window.store.use('db'),window.store.use('user')])}catch{}
+ const may=d&&u?await u.can('data.write'):false;uid=d&&u?await u.id():null;
+ if(d)d.collection('pool').onSnapshot(s=>{const o=s.docs.filter(x=>x.id!==uid&&Array.isArray(x.data().items));people=o.length;others=o.flatMap(x=>x.data().items.slice(0,400).map(clean).filter(Boolean));
+  draw()},()=>{});
+ if(!d||!uid||may===false){clearTimeout(slow);ev=[...ev,...kept().filter(x=>!ev.some(e=>e.id===x.id))];order();draw();
+  $('st').textContent=d?'You can use the shared database, but not add to it. Your own log is saved in this browser only.':'Saved in this browser only. The shared database cannot be reached right now.';return}
+ const early=[...kept().filter(x=>!ev.some(e=>e.id===x.id)),...ev];db=d;own=d.collection('data/users/'+uid);
+ try{setOpen(await window.store.unlocked())}catch{}
+ if(open)for(const e of early)own.doc(e.id).set(e).then(()=>unkeep(e.id)).catch(()=>keep(e));
+ own.orderBy('t','desc').limit(1000).onSnapshot(s=>{clearTimeout(slow);ev=s.docs.map(x=>({...x.data()}));for(const k of kept())if(!ev.some(e=>e.id===k.id))ev.push(k);order();draw();form();
+  $('st').textContent=!open?(ev.length?LOCAL:'No sounds yet.'):ev.length?'Saved. ':'No sounds yet. Log the first one above.'},()=>{clearTimeout(slow);$('st').textContent='Your saved log could not be loaded. Reopen the page to try again.'})
+})();
+}</script></body></html>
