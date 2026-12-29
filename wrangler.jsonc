@@ -2,7 +2,7 @@
   "name": "conure-call-log",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "404-page" },
   "d1_databases": [{ "binding": "DB", "database_name": "conure-call-log", "database_id": "7840a718-b741-4c26-be23-23e7a74f0d30" }],
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "4101", "simple": { "limit": 120, "period": 60 } }]
 }

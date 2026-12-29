@@ -15,6 +15,10 @@ What is your parrot yelling about? Record your bird or tap what you heard. **Pip
 
 The suggestions are general tips, not veterinary advice.
 
+## What changed on 29 December 2026
+
+Pip has an own icon for the browser tab and the home screen, there is an own page for unknown addresses, and Settings links to my other apps.
+
 ## Privacy
 
 - No audio is stored or sent, only the 24 numbers per sound.
@@ -56,7 +60,7 @@ To run your own copy, create a D1 database (`npm run db:create`), put its id in 
 
 ## Tests
 
-70 Playwright tests: `npx playwright install`, then `npm test`. They start their own local Worker with an empty database and never touch the live site. GitHub Actions runs them on every push.
+72 Playwright tests: `npx playwright install`, then `npm test`. They start their own local Worker with an empty database and never touch the live site. GitHub Actions runs them on every push.
 
 - **API:** ownership, the password, validation, sharing without times or ids, separate data per bird.
 - **UI:** the chooser, all sounds and advice, recognition, the log, deleting, a simulated microphone, and accessibility checks in light and dark colours. The parts that matter most also run in Firefox, WebKit and at iPhone size.

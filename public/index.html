@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Conure call log</title>
 <meta name="description" content="Record your parrot or tap what you heard. Pip, a talking bird, works out the likely sound and suggests what to try. Free, no account, and no audio is stored.">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://conure-call-log.julietous.workers.dev/">
 <meta name="theme-color" content="#dde7de" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1c2a25" media="(prefers-color-scheme:dark)">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Conure call log"><meta property="og:url" content="https://conure-call-log.julietous.workers.dev/">
@@ -70,6 +71,7 @@ body.pick{grid-template:auto minmax(0,1fr)/minmax(0,1fr)!important}.pick #pip,.p
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <main>
+<noscript><p style="margin:0;padding:12px 16px">Pip needs JavaScript to listen and answer. Turn it on for this page and reload.</p></noscript>
 <div id="bubble"><h1>Pip</h1><p id="say" role="status">Hello! Let’s work out what your birds are saying.</p></div>
 <div id="stage"><button id="pip" aria-label="Pip the bird. Tap for a chat."><svg id="leaves" viewBox="0 0 2000 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M640 356c-86-20-138-88-144-164 80 8 140 72 144 164zM1360 356c86-20 138-88 144-164-80 8-140 72-144 164zM560 360c-70 26-140 10-184-28 60-32 134-26 184 28zM1440 360c70 26 140 10 184-28-60-32-134-26-184 28z"/></svg><span id="bird"></span></button><div id="pick" hidden></div></div>
 <style>
@@ -79,11 +81,11 @@ body.pick{grid-template:auto minmax(0,1fr)/minmax(0,1fr)!important}.pick #pip,.p
 .bar{font-size:15px}.bar i{display:block;height:9px;border-radius:5px;background:var(--line)}
 #list button{width:100%;text-align:left;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ears{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center}meter{width:100%;height:16px}input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--line);min-height:32px}
-#gate{display:grid;grid-template-columns:1fr auto;gap:6px 8px}#gate label,#gate small{grid-column:1/-1;font-size:15px}#gate small:empty{display:none}
+#apps{justify-self:center;padding:3px 12px;color:var(--soft);font-size:15px}#gate{display:grid;grid-template-columns:1fr auto;gap:6px 8px}#gate label,#gate small{grid-column:1/-1;font-size:15px}#gate small:empty{display:none}
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border-radius:20px;padding:4px}nav button{display:grid;justify-items:center;gap:2px;padding:5px 2px;border:0;background:none;font-size:13.5px;color:var(--soft)}nav button[aria-current=true]{background:var(--tint);color:var(--line)}#st{text-align:center;display:block;min-height:18px}
 @media(min-width:600px){#ans.six{grid-template-columns:repeat(3,1fr)}}
 @media(max-height:680px) and (max-width:599px){body{gap:6px}#say{font-size:15.5px;line-height:1.32}#bubble{padding:9px 15px 11px}button,input{min-height:44px}#mic{min-height:46px}.grid,.stackv{gap:6px}}
-@media(max-height:560px) and (min-width:560px){body{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));gap:6px 12px;grid-template:auto minmax(0,1fr) auto/minmax(0,2fr) minmax(0,3fr)}#stage{grid-area:1/1/3/2;overflow:hidden}.pick #stage{overflow:visible}#bird{height:min(100%,46vw)}nav{grid-area:3/1/4/3}nav button{grid-auto-flow:column;align-items:center;justify-content:center;gap:7px}#bubble{grid-area:1/2;padding:8px 14px}#panel{grid-area:2/2}#bubble::after,#st{display:none}#say{font-size:14.5px;line-height:1.3}h1{font-size:16px}.grid,.stackv{gap:6px}button,input{min-height:42px}#mic{min-height:42px}#ans{grid-template-columns:repeat(3,1fr)}#ans button,#list button{font-size:14px;padding:4px 8px}#v-more>.grid,#gate{grid-column:1/-1}#gate label{font-size:13.5px;line-height:1.25}#hours{height:36px}.bar{font-size:13px;line-height:1.2}.bar i{height:5px}#why{gap:2px}
+@media(max-height:560px) and (min-width:560px){body{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));gap:6px 12px;grid-template:auto minmax(0,1fr) auto/minmax(0,2fr) minmax(0,3fr)}#stage{grid-area:1/1/3/2;overflow:hidden}.pick #stage{overflow:visible}#bird{height:min(100%,46vw)}nav{grid-area:3/1/4/3}nav button{grid-auto-flow:column;align-items:center;justify-content:center;gap:7px}#bubble{grid-area:1/2;padding:8px 14px}#panel{grid-area:2/2}#bubble::after,#st{display:none}#say{font-size:14.5px;line-height:1.3}h1{font-size:16px}.grid,.stackv{gap:6px}button,input{min-height:42px}#mic{min-height:42px}#ans{grid-template-columns:repeat(3,1fr)}#ans button,#list button{font-size:14px;padding:4px 8px}#v-more>.grid,#gate{grid-column:1/-1}#apps{display:none}#gate label{font-size:13.5px;line-height:1.25}#hours{height:36px}.bar{font-size:13px;line-height:1.2}.bar i{height:5px}#why{gap:2px}
  #pick{grid-template-columns:repeat(3,min(30vw,210px))}}
 @media(min-height:561px){#pick{grid-template-columns:repeat(3,min(100%/3,340px))}}
 </style>
@@ -91,7 +93,7 @@ nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--ca
 <div id="v-talk" class="stackv"><div id="ans" class="grid"></div><button id="mic" class="main" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micT">Listen with me</span></button><div id="ears" hidden><small>Loudness</small><meter id="lvl" min="0" max="100" value="0" aria-label="Current loudness"></meter><small><label for="sens">Ignore below</label></small><input type="range" id="sens" min="5" max="90" value="45"></div></div>
 <div id="v-stats" class="stackv" hidden><div><div id="hours" role="img" aria-label="Loud sounds per hour of the day"></div><div class="ax"><span>00:00</span><span>12:00</span><span>24:00</span></div></div><div id="why"></div></div>
 <div id="v-log" hidden><div id="list"></div><div class="grid"><button id="newer">Newer</button><button id="older">Older</button></div></div>
-<div id="v-more" class="stackv" hidden><form id="gate" hidden><label for="pw">Anyone can identify sounds. To teach me with yours, enter the admin password.</label><input id="pw" type="password" autocomplete="current-password" required><button>Unlock</button><small id="gateS" role="status"></small></form><div class="grid"><button id="change">Change bird</button><button id="voice" aria-pressed="false">Voice: off</button><button id="mem">What do you keep?</button><button id="wipe">Delete all my data</button></div></div>
+<div id="v-more" class="stackv" hidden><form id="gate" hidden><label for="pw">Anyone can identify sounds. To teach me with yours, enter the admin password.</label><input id="pw" type="password" autocomplete="current-password" required><button>Unlock</button><small id="gateS" role="status"></small></form><div class="grid"><button id="change">Change bird</button><button id="voice" aria-pressed="false">Voice: off</button><button id="mem">What do you keep?</button><button id="wipe">Delete all my data</button></div><a id="apps" href="https://apps.julietous.workers.dev/">More apps</a></div>
 </div>
 <small id="st">Loading your log…</small>
 </main>

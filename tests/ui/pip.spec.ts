@@ -93,3 +93,22 @@ test('the privacy text has no unfinished placeholders', async ({ page }) => {
   }
   await expect(page.locator('#say')).toContainText('isn’t saved with your log.');
 });
+
+test('an unknown address gives Pip\'s own 404 page with a way back', async ({ page }) => {
+  const res = await page.goto('/no/such/page');
+  expect(res!.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole('link', { name: 'Back to Pip' }).click();
+  await expect(page.locator('#pick button')).toHaveCount(3);
+});
+
+test('icons exist and Settings links to the other apps', async ({ page, request }) => {
+  await openAs(page);
+  for (const rel of ['icon', 'apple-touch-icon']) {
+    const res = await request.get((await page.locator(`link[rel="${rel}"]`).getAttribute('href'))!);
+    expect(res.headers()['content-type'], rel).toBe('image/png');
+  }
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await expect(page.getByRole('link', { name: 'More apps' })).toHaveAttribute('href', 'https://apps.julietous.workers.dev/');
+});
