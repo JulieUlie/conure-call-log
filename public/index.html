@@ -13,22 +13,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" href="/fonts/nunito-700.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(/fonts/baloo.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(/fonts/nunito-400.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(/fonts/nunito-700.woff2) format("woff2")}
-/* calm sage by day, deep moss by night; plain values so older phones and tablets show them too */
-:root{color-scheme:light dark;--bg:#dde7de;--leaf:#cddacf;--ink:#22332b;--soft:#4c6156;--card:#fafcf8;--tint:#e6eee6;--edge:#b3c5b7;--line:#37654f;--on:#fff;--red:#98463c}
-@media(prefers-color-scheme:dark){:root{--bg:#1c2a25;--leaf:#24352f;--ink:#e9f0e8;--soft:#adc0b3;--card:#273a33;--tint:#31473e;--edge:#46604f;--line:#a6cfb5;--on:#14211b;--red:#efa99c}}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{height:100vh;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;display:grid;grid-template:auto minmax(80px,1fr) auto auto auto/minmax(0,1fr);gap:8px;padding:max(12px,env(safe-area-inset-top)) max(12px,calc(50vw - 330px)) max(8px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-button,input{font:700 15.5px/1.15 Nunito,sans-serif;min-height:46px;border-radius:16px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);padding:6px 14px}
-button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .15s,border-color .15s,transform .15s}
-button:active{transform:scale(.975)}button:disabled{opacity:.45;cursor:default}@media(hover:hover){button:not(.main):not(:disabled):hover{background:var(--tint);border-color:var(--line)}}
-button.main,#panel button[aria-pressed=true]{background:var(--line);border-color:var(--line);color:var(--on)}
-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}small{font-size:13px;color:var(--soft)}
 <meta name="google-site-verification" content="lThorNYCocqBo_amd4jxROF6rq3bt0yQuDfH-CcMO04">
 <script type="application/ld+json">
 {
@@ -58,6 +42,22 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;s
   ]
 }
 </script>
+<style>
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(/fonts/baloo.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(/fonts/nunito-400.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(/fonts/nunito-700.woff2) format("woff2")}
+/* calm sage by day, deep moss by night; plain values so older phones and tablets show them too */
+:root{color-scheme:light dark;--bg:#dde7de;--leaf:#cddacf;--ink:#22332b;--soft:#4c6156;--card:#fafcf8;--tint:#e6eee6;--edge:#b3c5b7;--line:#37654f;--on:#fff;--red:#98463c}
+@media(prefers-color-scheme:dark){:root{--bg:#1c2a25;--leaf:#24352f;--ink:#e9f0e8;--soft:#adc0b3;--card:#273a33;--tint:#31473e;--edge:#46604f;--line:#a6cfb5;--on:#14211b;--red:#efa99c}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{height:100vh;height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;display:grid;grid-template:auto minmax(80px,1fr) auto auto auto/minmax(0,1fr);gap:8px;padding:max(12px,env(safe-area-inset-top)) max(12px,calc(50vw - 330px)) max(8px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+button,input{font:700 15.5px/1.15 Nunito,sans-serif;min-height:46px;border-radius:16px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);padding:6px 14px}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .15s,border-color .15s,transform .15s}
+button:active{transform:scale(.975)}button:disabled{opacity:.45;cursor:default}@media(hover:hover){button:not(.main):not(:disabled):hover{background:var(--tint);border-color:var(--line)}}
+button.main,#panel button[aria-pressed=true]{background:var(--line);border-color:var(--line);color:var(--on)}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}small{font-size:13px;color:var(--soft)}
 </style></head><body>
 <style>
 #bubble{position:relative;background:var(--card);border-radius:22px;padding:12px 18px 14px;z-index:3}#bubble::after{content:"";position:absolute;left:55%;bottom:-13px;margin-left:-13px;border:13px solid transparent;border-bottom:0;border-top-color:var(--card)}
