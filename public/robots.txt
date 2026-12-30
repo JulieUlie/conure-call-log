@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://conure-call-log.julietous.workers.dev/sitemap.xml
